@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyAM\AMPrinter.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyAM\AMTree.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyAM\AMEntity.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyAM\AMVolume.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyAM\AMLayer.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyAM\AMLayerSlicer.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyAM\AMPlaneSlicer.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyAM\AMMesh.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyAM\AMRegion.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyAM\AMRoute.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyAM\AMUtils.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyAM\AMSurfaceOffset.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyAM\LatticeRegion.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyAM\MeshRegion.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyAM\PolyRegion.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyAM\PolyRoute.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyAM\AMSkeleton2d.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyAM\AMDecomposition2d.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyAM\AMSurfaceSlicer.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="F:\develop\AlgoVisualizer\src\PolyAM\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{6D2F5884-6E38-399F-BBB7-9610FFECCB3C}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

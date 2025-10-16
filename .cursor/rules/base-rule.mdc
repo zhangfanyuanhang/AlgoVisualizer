@@ -1,0 +1,96 @@
+---
+description:
+globs:
+alwaysApply: true
+---
+对话使用中文
+如果用户没有明确说明要生成总结文档, 不要生成总结文档.
+如果用户没有明确说明要生成新的测试用例, 不要生成测试用例代码.
+
+
+# 基本要求
+- 语言: C++17
+- 构建系统: CMake
+- 核心依赖: Boost, Eigen, PCL 1.15.0
+- Windows平台使用VS2022编译器
+- CMake必须在build目录中执行，禁止在源码目录直接构建
+- 程序过程不处理长度单位, 绝对不要调 米 和 毫米的转换.
+
+# 项目结构规范
+## 目录组织
+- include/: 头文件
+- src/: 源文件实现
+- tests/: 测试文件
+- doc/: 文档文件
+- examples: 示例文件
+- packages/: 第三方库
+- build/: 构建目录
+- 文件需要按类型和功能放到对应目录
+- 只能在examples中test中建立临时测试文件.
+- build文件中包含编译bin  lib 目汇总, 用于存放编译后的dll lib exe等目标文件.
+
+## 文件组织
+- 每个类单独头文件和实现文件
+- 头文件使用include guards或#pragma once
+- 实现文件首行包含对应头文件
+
+# 编码规范
+## 字符编码
+- C/C++源代码(.c/.h/.cpp/.hpp等): UTF-8
+- 所有其他文本文件: UTF-8
+  - 文档(.md/.txt/.mdc): UTF-8
+  - 配置(.cmake/.json): UTF-8
+  - 脚本(.py/.ps1/.bat/.sh): UTF-8
+  - 规则文件(.mdc): UTF-8
+  - 其他文本文件: UTF-8
+
+## 文件格式
+- Windows换行符(CRLF)
+- 文件末尾保留空行
+- 移除行尾空格
+- UTF-8文件使用无BOM格式
+
+# 开发规范
+## 代码风格
+- 类名: PascalCase
+- 函数/变量: snake_case
+- 常量: UPPER_SNAKE_CASE
+- 文件名: snake_case
+- 命名空间: iungo::[模块名]
+
+## Boost第三方参数
+- 使用静态库, MD/MDd模式.
+- boost库目录packages\Boost 只允许使用静态库链接 库名为 libboost*.lib 不带s的文件.
+- boost库的dll在 packages\Boost\lib中.
+
+## 注释要求
+- 中文注释使用GB2312（仅限C++源代码）
+- Doxygen风格文档注释
+- 复杂逻辑必须添加中文说明
+
+# 质量保障
+## 测试规范
+- 测试目录: test/[模块]/子目录
+- 测试框架: Gtest
+- 测试数据: test/test_data
+- 测试文件运行 尽量使用release版本编译 运行bin/release下的用例.
+
+## 日志规范
+- 关键操作必须记录日志
+
+## 文档规范
+- 目录: doc/[类型]/子目录
+- 格式: Markdown
+- 图表: Mermaid
+- 迭代更新，分阶段确认
+
+
+## 避免格式破坏的关键点
+1. **C++文件始终使用UTF-8编码保存**
+2. **所有其他文本文件使用UTF-8无BOM编码**
+3. **不要混用不同的换行符格式**
+4. **保存前检查文件编码设置**
+5. **使用统一的缩进设置(4个空格)**
+6. **避免在不同编辑器间频繁切换同一文件**
+7. **VS2022项目设置中指定UTF-8字符集**
+

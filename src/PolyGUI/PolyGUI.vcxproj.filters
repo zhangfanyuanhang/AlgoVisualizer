@@ -1,0 +1,64 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyGUI\poly_gui.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyGUI\menu_bar.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyGUI\mouse_event.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyGUI\log_gui.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyGUI\tree_view.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyGUI\AMEntityGui.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyGUI\AMVolumeGui.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyGUI\AMMeshGui.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyGUI\AMLayerGui.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyGUI\AMRegionGui.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyGUI\AMRouteGui.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyGUI\algo_gui.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyGUI\AMSurfaceOffsetGui.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyGUI\AMPlaneSlicerGui.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyGUI\AMSkeleton2dGui.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyGUI\AMDecomposition2dGui.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyGUI\AMSurfaceSlicerGui.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="F:\develop\AlgoVisualizer\src\PolyGUI\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{6D2F5884-6E38-399F-BBB7-9610FFECCB3C}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

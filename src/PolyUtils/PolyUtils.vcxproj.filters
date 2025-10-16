@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyUtils\file_dialog.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyUtils\file_read.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyUtils\read_ply.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyUtils\read_stl.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyUtils\poly_utils.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="F:\develop\AlgoVisualizer\src\PolyUtils\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{6D2F5884-6E38-399F-BBB7-9610FFECCB3C}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

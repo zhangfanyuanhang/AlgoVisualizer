@@ -1,0 +1,66 @@
+# Visual Studio 相关文件
+## 用户特定文件
+*.suo
+*.user
+*.userosscache
+
+## 编译结果
+build/
+
+
+## Visual Studio 2022+ 项目文件
+*.VC.db
+*.VC.VC.opendb
+
+## IntelliSense 文件
+*.ncb
+*.opendb
+
+# CMake 相关
+CMakeFiles/
+
+# Visual Studio 项目/解决方案文件（如果您不希望提交这些）
+# *.vcxproj.filters
+# *.vcxproj.user
+# *.sln
+
+# 编译器和构建产物
+*.obj
+*.pdb
+*.lib
+*.exe
+*.dll
+*.ilk
+*.msi
+*.msm
+*.msp
+*.pch
+*.ipch
+*.aps
+*.tlog
+*.log
+*.vspscc
+*.vssscc
+*.tmp
+*.rsp
+*.tlog
+*.lastbuildstate
+*.unsuccessfulbuild
+
+# package
+packages/
+
+# IDE-specific files
+.vs/
+*.vscode/
+
+# 忽略测试数据
+/test/*
+
+# 忽略生成的文档
+/doc/*.km
+/doc/*.md
+
+# 忽略特定的构建目录
+/Debug/
+/Release/

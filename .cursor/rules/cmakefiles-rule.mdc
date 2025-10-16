@@ -1,0 +1,287 @@
+---
+alwaysApply: false
+---
+# Iungo.Robot CMake 使用规则
+
+## 快速开始
+
+### 1. 基本使用
+```cmake
+# 引入CMake系统
+list(APPEND CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/cmake")
+include(IungoUtils)
+
+# 初始化项目
+iungo_init(
+    PROJECT_NAME "YourProject"
+    VERSION "1.0.0"
+    DEPENDENCIES boost eigen
+    VERBOSE
+)
+```
+
+### 2. 创建库
+```cmake
+iungo_add_library(your_lib
+    NAMESPACE your_namespace
+    SOURCES src1.cpp src2.cpp
+    HEADERS header1.h header2.h
+    DEPENDENCIES Boost::system Eigen3::Eigen
+    INCLUDE_DIRS ${CMAKE_SOURCE_DIR}/include
+)
+```
+
+### 3. 创建可执行文件
+```cmake
+iungo_add_executable(your_app
+    SOURCES main.cpp
+    DEPENDENCIES your_namespace::your_lib
+    INCLUDE_DIRS ${CMAKE_SOURCE_DIR}/include
+)
+```
+
+### 4. 创建测试
+```cmake
+iungo_add_test(test_your_lib
+    SOURCES test_main.cpp
+    DEPENDENCIES your_namespace::your_lib GTest::gtest
+)
+```
+
+## 核心函数
+
+### iungo_init()
+**功能**: 初始化CMake环境
+**参数**:
+- `PROJECT_NAME`: 项目名称
+- `VERSION`: 项目版本
+- `DEPENDENCIES`: 依赖库列表 (boost, eigen, gtest, pcl)
+- `VERBOSE`: 显示详细信息
+
+### iungo_add_library()
+**功能**: 创建库目标
+**参数**:
+- `TARGET_NAME`: 目标名称
+- `NAMESPACE`: 命名空间 (可选)
+- `SOURCES`: 源文件列表
+- `HEADERS`: 头文件列表 (可选)
+- `DEPENDENCIES`: 依赖库列表
+- `INCLUDE_DIRS`: 包含目录列表
+- `STATIC/SHARED/INTERFACE`: 库类型 (默认STATIC)
+
+### iungo_add_executable()
+**功能**: 创建可执行文件目标
+**参数**:
+- `TARGET_NAME`: 目标名称
+- `SOURCES`: 源文件列表
+- `DEPENDENCIES`: 依赖库列表
+- `INCLUDE_DIRS`: 包含目录列表
+
+### iungo_add_test()
+**功能**: 创建测试目标
+**参数**:
+- `TARGET_NAME`: 目标名称
+- `SOURCES`: 源文件列表
+- `DEPENDENCIES`: 依赖库列表
+- `INCLUDE_DIRS`: 包含目录列表
+
+## 支持的依赖库
+
+### Boost
+- **自动检测**: 支持packages目录和系统安装
+- **版本要求**: >= 1.80.0
+- **组件**: system, filesystem, thread, log, chrono, atomic, date_time
+- **配置**: 强制静态库模式
+
+### Eigen3
+- **自动检测**: 支持packages目录和系统安装
+- **版本要求**: >= 3.3.0
+- **目标**: Eigen3::Eigen
+
+### GTest
+- **自动检测**: 支持packages目录和系统安装
+- **版本要求**: >= 1.10.0
+- **目标**: GTest::gtest, GTest::gtest_main
+
+## 配置选项
+
+### 自动设置的选项
+- `CMAKE_CXX_STANDARD`: 17
+- `BUILD_SHARED_LIBS`: OFF (强制静态库)
+- `CMAKE_POSITION_INDEPENDENT_CODE`: ON
+
+### 可配置选项
+- `IUNGO_BUILD_TESTS`: 构建测试 (默认ON)
+- `IUNGO_BUILD_EXAMPLES`: 构建示例 (默认OFF)
+- `IUNGO_USE_PACKAGES`: 使用packages目录 (默认ON)
+- `IUNGO_ENABLE_LOGGING`: 启用日志 (默认ON)
+- `IUNGO_USE_GTEST`: 使用GTest测试框架 (默认ON)
+- `IUNGO_USE_CUSTOM_TEST`: 使用自定义测试框架 (默认OFF)
+
+### 编译器设置 (MSVC)
+- `/source-charset:GBK`: 源文件字符集
+- `/execution-charset:GBK`: 执行字符集
+- `/MP`: 多处理器编译
+- `/W4`: 警告级别
+- `/bigobj`: 大对象文件支持
+
+### 输出目录配置
+- **可执行文件**: `${CMAKE_BINARY_DIR}/bin/${CONFIG}`
+- **静态库**: `${CMAKE_BINARY_DIR}/lib/${CONFIG}`
+- **动态库**: `${CMAKE_BINARY_DIR}/lib/${CONFIG}`
+- **测试文件**: `${CMAKE_BINARY_DIR}/bin/${CONFIG}`
+
+### CMakeLists.txt模板
+
+**主CMakeLists.txt**:
+```cmake
+cmake_minimum_required(VERSION 3.20)
+
+# 项目定义
+project(YourProject VERSION 1.0.0 LANGUAGES CXX)
+
+# 引入Iungo CMake系统
+list(APPEND CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/cmake")
+include(IungoUtils)
+
+# 初始化
+iungo_init(
+    PROJECT_NAME "YourProject"
+    VERSION "1.0.0"
+    DEPENDENCIES boost eigen
+    VERBOSE
+)
+
+# 添加子目录
+add_subdirectory(src)
+
+if(IUNGO_BUILD_TESTS)
+    enable_testing()
+    add_subdirectory(test)
+endif()
+
+if(IUNGO_BUILD_EXAMPLES)
+    add_subdirectory(examples)
+endif()
+```
+
+**模块CMakeLists.txt**:
+```cmake
+# 收集源文件
+set(MODULE_SOURCES
+    file1.cpp
+    file2.cpp
+)
+
+set(MODULE_HEADERS
+    include/project/module/header1.h
+    include/project/module/header2.h
+)
+
+# 创建库
+iungo_add_library(project_module
+    NAMESPACE project
+    SOURCES ${MODULE_SOURCES}
+    HEADERS ${MODULE_HEADERS}
+    DEPENDENCIES
+        Boost::system
+        Eigen3::Eigen
+    INCLUDE_DIRS
+        ${CMAKE_SOURCE_DIR}/include
+)
+```
+
+## 第三方库检测
+
+### packages目录结构
+```
+packages/
+├── boost/                  # Boost库
+│   ├── include/
+│   └── lib/
+└── third_2025/             # 2025年第三方库集合
+    ├── boost/              # Boost库 (备选位置)
+    │   ├── include/
+    │   └── lib/
+    ├── eigen/              # Eigen库 (备选位置)
+    │   └── include/
+    └── gtest/              # GTest库 (当前位置)
+        ├── include/
+        └── lib/
+```
+
+### 搜索路径优先级
+1. `${CMAKE_SOURCE_DIR}/packages/<library>`
+2. `${CMAKE_SOURCE_DIR}/packages/third_2025/<library>`
+3. `$ENV{IUNGO_PACKAGES_DIR}`
+4. 系统默认路径
+5. FetchContent自动下载 (仅GTest)
+
+### 第三方库配置说明
+- **Boost**: 优先使用系统安装版本，支持packages目录
+- **Eigen**: 优先使用系统安装版本，支持packages目录
+- **GTest**: 当前位于`packages/third_2025/gtest`，如未找到则自动下载
+
+## 常见问题
+
+### 编译错误及解决方案
+
+**问题**: "未找到Boost库"
+**解决**:
+1. 检查packages目录结构
+2. 确保Boost版本 >= 1.80.0
+3. 设置BOOST_ROOT环境变量
+
+**问题**: "C++17标准未启用"
+**解决**: 确保在project()之后调用iungo_init()
+
+**问题**: "目标不存在"
+**解决**: 检查目标名称是否正确和依赖关系
+
+## 最佳实践
+
+### 1. 命名规范
+- **目标名**: 小写+下划线 (project_module)
+- **命名空间**: 小写 (project::module)
+- **变量名**: 大写+下划线 (PROJECT_SOURCES)
+
+### 2. 文件组织
+- 头文件放在include目录
+- 源文件按模块组织
+- 测试文件与源文件对应
+
+### 3. 依赖管理
+- 优先使用packages目录
+- 正确指定依赖版本
+- 使用现代CMake目标
+
+### 4. 构建配置
+- 使用Release配置发布
+- 启用详细编译信息
+- 设置合适的输出目录
+
+## 调试和检查
+
+### 1. 启用详细输出
+```cmake
+iungo_init(VERBOSE)
+```
+
+### 2. 检查配置
+```cmake
+iungo_print_config_summary()
+iungo_print_dependency_info()
+```
+
+### 3. 验证目标
+```cmake
+get_target_property(DEPS target_name LINK_LIBRARIES)
+message(STATUS "Dependencies: ${DEPS}")
+```
+
+## 版本兼容性
+
+- **CMake**: >= 3.20
+- **C++**: 17
+- **编译器**: MSVC 2019+, GCC 9+, Clang 10+
+- **平台**: Windows 10+, Linux (Ubuntu 20.04+)

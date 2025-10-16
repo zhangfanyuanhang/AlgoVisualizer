@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyAlgo\geom_algo.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyAlgo\layer_slicer.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyAlgo\plane_slicer.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyAlgo\poly_algo.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyAlgo\surface_offset.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyAlgo\slice_data.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyAlgo\offset_data.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyAlgo\skeleton2d.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyAlgo\particle_list.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyAlgo\skeleton_data.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyAlgo\decomposition2d.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyAlgo\decomposition_data.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="F:\develop\AlgoVisualizer\src\PolyAlgo\surface_slicer.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="F:\develop\AlgoVisualizer\src\PolyAlgo\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{6D2F5884-6E38-399F-BBB7-9610FFECCB3C}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>
